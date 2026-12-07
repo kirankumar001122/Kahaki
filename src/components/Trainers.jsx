@@ -1,5 +1,7 @@
 import './Trainers.css';
 
+const SHOW_COFOUNDER = false;
+
 export default function Trainers() {
   return (
     <section id="trainers" className="trainers section">
@@ -70,7 +72,7 @@ export default function Trainers() {
           </div>
         </div>
 
-        <div className="founder__layout founder__layout--cofounder fade-in">
+        {SHOW_COFOUNDER && <div className="founder__layout founder__layout--cofounder fade-in">
           <div className="founder__card photo-frame">
             <div className="founder__img-wrap photo-frame__media">
               <img
@@ -110,7 +112,7 @@ export default function Trainers() {
               <li>Long-Term Institutional Vision</li>
             </ul>
           </div>
-        </div>
+        </div>}
 
         <div className="founder__vision fade-in">
           <p className="section-label">Our Shared Vision</p>

@@ -1,23 +1,22 @@
 import { useState } from 'react';
 import { ChevronDown, GraduationCap, ListChecks, Sparkles } from 'lucide-react';
 import { DEFAULT_TEACHING_STAFF } from '../data/teachingStaff';
+import { FACULTY_SUBJECTS, teachesSubject } from '../data/facultySubjects';
 import { usePublishedContent } from '../hooks/usePublishedContent';
 import './TeachingStaff.css';
 
 function FacultyProfile({ faculty }) {
   const photograph = faculty.photograph?.trim();
-  const isAnil = faculty.full_name.trim().toLowerCase().startsWith('anil');
   const isNaveen = faculty.full_name.trim().toLowerCase().startsWith('naveen kumar');
-  const usesPortraitCrop = ['harish r', 'bharathi s', 'manjunatha t'].includes(faculty.full_name.trim().toLowerCase());
   return (
     <article className="staff-profile">
       <div className="staff-profile__identity">
-        <div className="staff-profile__portrait photo-frame photo-frame__media">
+        <div className="staff-profile__portrait">
           {photograph ? (
             <img
               src={photograph}
               alt={`${faculty.full_name} portrait`}
-              className={`staff-profile__portrait-image${isAnil ? ' staff-profile__portrait-image--anil' : ''}${usesPortraitCrop ? ' staff-profile__portrait-image--portrait-crop' : ''}`}
+              className="staff-profile__portrait-image"
               loading="lazy"
             />
           ) : (
@@ -32,9 +31,9 @@ function FacultyProfile({ faculty }) {
           <p className="staff-profile__designation">{faculty.designation}</p>
           <p className="staff-profile__institution">{faculty.institution}</p>
         </div>
-        <div className="staff-profile__experience" aria-label={`${faculty.experience_years} years of teaching experience`}>
+        <div className="staff-profile__experience" aria-label={`${faculty.experience_years} ${faculty.experience_years === 1 ? 'year' : 'years'} of teaching experience`}>
           <strong>{faculty.experience_years}</strong>
-          <span>Years of<br />Teaching Experience</span>
+          <span>{faculty.experience_years === 1 ? 'Year' : 'Years'} of<br />Teaching Experience</span>
         </div>
       </div>
 
@@ -62,8 +61,7 @@ function FacultyProfile({ faculty }) {
               <strong>Achievement:</strong> State Second Topper in M.Tech
             </p>
           )}
-          <h4>Teaching Approach</h4>
-          <p>{faculty.teaching_methodology}</p>
+          {faculty.teaching_methodology && <><h4>Teaching Approach</h4><p>{faculty.teaching_methodology}</p></>}
           {faculty.additional_achievements && <p>{faculty.additional_achievements}</p>}
         </section>
       </div>
@@ -86,47 +84,6 @@ function staffIdentityKey(name) {
   return normalized.startsWith('anil') ? 'anil' : normalized;
 }
 
-function normalizeFacultyText(value) {
-  if (typeof value === 'string') return value.replace(/\?/g, '-');
-  if (Array.isArray(value)) return value.map(normalizeFacultyText);
-  return value;
-}
-
-function normalizePublishedFaculty(member) {
-  const identity = staffIdentityKey(member.full_name);
-  const normalizedMember = Object.fromEntries(
-    Object.entries(member).map(([key, value]) => [key, normalizeFacultyText(value)]),
-  );
-  normalizedMember.full_name = normalizedMember.full_name.replace(/\./g, '');
-  if (identity === 'anil') {
-    return {
-      ...normalizedMember,
-      designation: 'HR & Finance Executive | Computer & Soft Skills Trainer',
-      institution: 'KHAKI ACADEMY — ACADEMY OF EXCELLENCE',
-      qualifications: ['Master of Business Administration (MBA)'],
-      specialisations: [
-        'Human Resource Management',
-        'Finance & Administration',
-        'Computer Education',
-        'Soft Skills Training',
-        'Kannada & Social Science',
-      ],
-      experience_years: 5,
-      photograph: '/images/teachers/ANIL V.PNG',
-      professional_profile: 'Anil V is an MBA-qualified professional with five years of experience in administration, finance, HR management and academic training. He combines management expertise with practical teaching skills, focusing on effective administration, computer education, communication skills and students’ overall development.',
-      teaching_methodology: 'At KHAKI ACADEMY, he contributes to efficient institutional management while delivering practical, student-focused training that enhances learners’ knowledge, confidence and professional skills.',
-      additional_achievements: 'KHAKI ACADEMY — ACADEMY OF EXCELLENCE. Empowering learners through knowledge, clarity, and academic excellence.',
-    };
-  }
-  return identity === 'nikhathayesha'
-    ? {
-      ...normalizedMember,
-      photograph: '/images/teachers/NIKHATH AYESHA-white.PNG',
-      experience_years: 5,
-    }
-    : normalizedMember;
-}
-
 function staffOrderIndex(name) {
   const normalized = name.trim().toLowerCase();
   const index = STAFF_ORDER.findIndex((entry) => normalized === entry || normalized.startsWith(`${entry} `));
@@ -135,17 +92,16 @@ function staffOrderIndex(name) {
 
 export default function TeachingStaff() {
   const [expanded, setExpanded] = useState(false);
-  const { faculty } = usePublishedContent();
-  const availableStaff = faculty.length > 0
-    ? [...faculty.filter((member) => staffIdentityKey(member.full_name) !== 'vasanth').map(normalizePublishedFaculty), ...DEFAULT_TEACHING_STAFF.filter((fallback) => (
-      staffIdentityKey(fallback.full_name) !== 'vasanth' &&
-      !faculty.some((member) => staffIdentityKey(member.full_name) === staffIdentityKey(fallback.full_name))
-    ))]
-    : DEFAULT_TEACHING_STAFF.filter((member) => staffIdentityKey(member.full_name) !== 'vasanth');
+  const [subject, setSubject] = useState('');
+  const { faculty, facultySource } = usePublishedContent();
+  const availableStaff = facultySource === 'fallback'
+    ? DEFAULT_TEACHING_STAFF.filter((member) => member.status === 'published' && staffIdentityKey(member.full_name) !== 'vasanth')
+    : faculty;
   const staff = [...availableStaff].sort((a, b) => {
     const orderDifference = staffOrderIndex(a.full_name) - staffOrderIndex(b.full_name);
     return orderDifference || (a.display_order || 0) - (b.display_order || 0);
   });
+  const filteredStaff = staff.filter((member) => teachesSubject(member, subject));
 
   return (
     <section id="teaching-staff" className="teaching-staff section">
@@ -177,8 +133,19 @@ export default function TeachingStaff() {
             aria-label="Teaching staff profiles"
             aria-hidden={!expanded}
           >
+            <label className="teaching-staff__filter">
+              <span>Filter by subject</span>
+              <select value={subject} onChange={(event) => setSubject(event.target.value)} tabIndex={expanded ? 0 : -1}>
+                <option value="">All Faculty</option>
+                {FACULTY_SUBJECTS.map((item) => <option key={item} value={item}>{item}</option>)}
+              </select>
+            </label>
             <div className="teaching-staff__profiles">
-              {staff.map((member) => <FacultyProfile key={member.id || member.full_name} faculty={member} />)}
+              {facultySource === 'loading' ? <p className="teaching-staff__state">Loading faculty profiles...</p>
+                : filteredStaff.length === 0 ? <p className="teaching-staff__state" role="status">No published faculty found for {subject || 'this selection'}.</p>
+                  : <div key={subject} className="teaching-staff__results">
+                    {filteredStaff.map((member) => <FacultyProfile key={member.id || member.full_name} faculty={member} />)}
+                  </div>}
             </div>
           </div>
         </div>

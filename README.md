@@ -17,6 +17,23 @@ The API process loads server-side values from `.env.local`; keep that file
 local and never expose `SUPABASE_SERVICE_ROLE_KEY` or admin authentication
 variables to the client.
 
+## Teaching staff
+
+The public subject filter uses the faculty CMS's subject specialisations. Enter
+each subject on its own line in the Teaching staff editor; a faculty member can
+have multiple subjects. Only published CMS profiles are shown when content is
+available. If the content service is unavailable, the existing bundled profiles
+remain available as a fallback.
+
+For an existing database, run `faculty_subjects_migration.sql` in the Supabase
+SQL editor after `supabase_migration.sql`. It adds the three new profiles and
+imports two previously bundled-only profiles if absent, and appends the missing
+Chemistry and Business Studies specialisations without replacing existing subjects.
+It also preserves Nikhath's previously displayed portrait in the CMS.
+For unchanged legacy Anil and Nikhath profiles, it moves the public-only
+experience and profile overrides into the CMS so those fields can be edited.
+The supplied photographs must also be deployed with the site.
+
 In Vercel Project Settings > Build and Deployment, set Development Command to
 `npm run dev:vite` (or leave it blank). Do not set it to `npm run dev` or
 `vercel dev`, as either value recursively invokes Vercel.
