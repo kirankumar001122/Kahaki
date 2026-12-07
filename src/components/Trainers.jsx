@@ -8,7 +8,7 @@ export default function Trainers() {
       <div className="container">
         <div className="text-center fade-in">
           <p className="section-label">Academy of Excellence</p>
-          <h2 className="section-title">FOUNDERS OF KHAKI ACADEMY</h2>
+          <h2 className="section-title">FOUNDER OF KHAKI ACADEMY</h2>
           <p className="section-subtitle">Building a Foundation for Excellence</p>
         </div>
 
