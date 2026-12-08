@@ -34,6 +34,12 @@ For unchanged legacy Anil and Nikhath profiles, it moves the public-only
 experience and profile overrides into the CMS so those fields can be edited.
 The supplied photographs must also be deployed with the site.
 
+Then run `faculty_text_ashwini_migration.sql` to add or update Ashwini M and
+repair the identified legacy faculty text. Deploy `public/images/teachers/ashmini.PNG`
+with the site. The migration stops if multiple Ashwini M records already exist.
+Run `faculty_names_migration.sql` to remove full stops from existing faculty
+names. New and edited faculty names are normalized by the admin API.
+
 In Vercel Project Settings > Build and Deployment, set Development Command to
 `npm run dev:vite` (or leave it blank). Do not set it to `npm run dev` or
 `vercel dev`, as either value recursively invokes Vercel.

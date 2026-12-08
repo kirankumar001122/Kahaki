@@ -7,7 +7,6 @@ import './TeachingStaff.css';
 
 function FacultyProfile({ faculty }) {
   const photograph = faculty.photograph?.trim();
-  const isNaveen = faculty.full_name.trim().toLowerCase().startsWith('naveen kumar');
   return (
     <article className="staff-profile">
       <div className="staff-profile__identity">
@@ -16,7 +15,7 @@ function FacultyProfile({ faculty }) {
             <img
               src={photograph}
               alt={`${faculty.full_name} portrait`}
-              className="staff-profile__portrait-image"
+              className={`staff-profile__portrait-image${photograph === '/images/teachers/ashmini.PNG' ? ' staff-profile__portrait-image--contain' : ''}`}
               loading="lazy"
             />
           ) : (
@@ -56,11 +55,6 @@ function FacultyProfile({ faculty }) {
         <section className="staff-profile__copy">
           <h4><Sparkles size={18} /> Professional Profile</h4>
           <p>{faculty.professional_profile}</p>
-          {isNaveen && (
-            <p className="staff-profile__achievement">
-              <strong>Achievement:</strong> State Second Topper in M.Tech
-            </p>
-          )}
           {faculty.teaching_methodology && <><h4>Teaching Approach</h4><p>{faculty.teaching_methodology}</p></>}
           {faculty.additional_achievements && <p>{faculty.additional_achievements}</p>}
         </section>

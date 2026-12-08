@@ -180,7 +180,7 @@ insert into public.faculty (
   status, display_order
 )
 select
-  'MUBARAK M. A.', '/images/teachers/mubarak-ma.jpg',
+  'MUBARAK M A', '/images/teachers/mubarak-ma.jpg',
   'Senior Hindi & Social Science Faculty | SSLC Specialist',
   'KHAKI ACADEMY — ACADEMY OF EXCELLENCE',
   array['M.A.', 'D.Ed.', 'B.Ed.'],
@@ -190,7 +190,7 @@ select
   'His teaching approach emphasises syllabus-based instruction, conceptual clarity, systematic revision, and question-paper practice to help students build confidence and prepare effectively for their SSLC examinations.',
   '',
   'published', 0
-where not exists (select 1 from public.faculty where full_name = 'MUBARAK M. A.');
+where not exists (select 1 from public.faculty where regexp_replace(upper(full_name), '[^A-Z0-9]', '', 'g') = 'MUBARAKMA');
 
 insert into public.faculty (
   full_name, photograph, designation, institution, qualifications, specialisations,
@@ -198,7 +198,7 @@ insert into public.faculty (
   status, display_order
 )
 select
-  'VASANTH KUMAR N. G.', '/images/teachers/VASANTH KUMAR N. G.PNG',
+  'VASANTH KUMAR N G', '/images/teachers/VASANTH KUMAR N. G.PNG',
   'Senior Mathematics Faculty | Academic Guide & Trainer',
   'KHAKI ACADEMY — ACADEMY OF EXCELLENCE',
   array['M.Sc.', 'B.Ed.', 'TET Qualified'],
@@ -208,7 +208,7 @@ select
   'In addition to mathematics education, he provides computer training and soft skills development to help learners strengthen their academic and professional competencies. As an academic guide, he supports students in developing effective learning strategies, confidence and a strong foundation for future success.',
   'At KHAKI ACADEMY, he is committed to delivering quality education through structured teaching, individual guidance and student-centred learning.',
   'published', 1
-where not exists (select 1 from public.faculty where full_name = 'VASANTH KUMAR N. G.');
+where not exists (select 1 from public.faculty where regexp_replace(upper(full_name), '[^A-Z0-9]', '', 'g') = 'VASANTHKUMARNG');
 
 insert into public.faculty (
   full_name, photograph, designation, institution, qualifications, specialisations,
@@ -216,7 +216,7 @@ insert into public.faculty (
   status, display_order
 )
 select
-  'NAVEEN KUMAR Y.', '/images/teachers/NAVEEN KUMAR Y.PNG',
+  'NAVEEN KUMAR Y', '/images/teachers/NAVEEN KUMAR Y.PNG',
   'Senior Faculty – Physics & Mathematics',
   'KHAKI ACADEMY — ACADEMY OF EXCELLENCE',
   array['B.E. – Bachelor of Engineering.', 'M.Tech – Master of Technology.', 'Ph.D. – Currently Pursuing.'],
@@ -226,7 +226,7 @@ select
   'His teaching approach emphasises structured learning, logical reasoning, and a clear understanding of fundamental concepts.',
   'State Second Topper in M.Tech. At KHAKI ACADEMY, he is committed to delivering effective, student-focused education that strengthens subject knowledge, develops problem-solving skills, and prepares learners to achieve academic excellence.',
   'published', 2
-where not exists (select 1 from public.faculty where full_name = 'NAVEEN KUMAR Y.');
+where not exists (select 1 from public.faculty where regexp_replace(upper(full_name), '[^A-Z0-9]', '', 'g') = 'NAVEENKUMARY');
 
 insert into public.faculty (
   full_name, photograph, designation, institution, qualifications, specialisations,
@@ -234,7 +234,7 @@ insert into public.faculty (
   status, display_order
 )
 select
-  'ARUN S. A.', '/images/teachers/ARUN S A.PNG',
+  'ARUN S A', '/images/teachers/ARUN S A.PNG',
   'Senior Physics Faculty | PUC Physics Specialist',
   'KHAKI ACADEMY — ACADEMY OF EXCELLENCE',
   array['M.Sc. in Physics.', 'B.Ed.', 'TET Qualified.', 'KSET Qualified.', 'Ph.D. – Currently Pursuing.'],
@@ -244,7 +244,7 @@ select
   'With a strong academic background in Physics, along with B.Ed. qualification, TET and KSET credentials, he is committed to maintaining high teaching standards and supporting students in their academic development.',
   'At KHAKI ACADEMY, he strives to deliver concept-oriented, student-focused Physics education, helping learners develop scientific reasoning, improve examination performance, and build confidence in the subject.',
   'published', 3
-where not exists (select 1 from public.faculty where full_name = 'ARUN S. A.');
+where not exists (select 1 from public.faculty where regexp_replace(upper(full_name), '[^A-Z0-9]', '', 'g') = 'ARUNSA');
 
 insert into public.faculty (
   full_name, photograph, designation, institution, qualifications, specialisations,
@@ -252,7 +252,7 @@ insert into public.faculty (
   status, display_order
 )
 select
-  'MANJUNATHA T.', '/images/teachers/MANJUNATHA T.PNG',
+  'MANJUNATHA T', '/images/teachers/MANJUNATHA T.PNG',
   'Senior Faculty | Social Science & Kannada Specialist',
   'KHAKI ACADEMY — ACADEMY OF EXCELLENCE',
   array['M.A.', 'B.Ed.', 'TET Qualified'],
@@ -262,7 +262,7 @@ select
   'With a postgraduate qualification (M.A.), a Bachelor of Education (B.Ed.), and TET qualification, he brings a strong academic foundation and a student-focused approach to teaching. His teaching methodology emphasises conceptual clarity, effective communication, curriculum-oriented instruction, and the development of critical thinking skills.',
   'At KHAKI ACADEMY, he strives to deliver engaging and effective Social Science and Kannada education, helping learners strengthen their subject knowledge, improve examination performance, and build confidence in their academic journey.',
   'published', 4
-where not exists (select 1 from public.faculty where full_name = 'MANJUNATHA T.');
+where not exists (select 1 from public.faculty where regexp_replace(upper(full_name), '[^A-Z0-9]', '', 'g') = 'MANJUNATHAT');
 
 -- Additional published faculty and administrative profiles requested by the public site.
 insert into public.faculty (
@@ -471,7 +471,7 @@ update public.faculty
 set designation = 'Admin & Senior Faculty',
     specialisations = array['Administration and Academics', 'Mathematics: 10th Grade, 1st PUC and 2nd PUC.', 'Computer Training.', 'Soft Skills Training.', 'Academic Guidance and Student Mentoring.'],
     display_order = 1
-where upper(full_name) = 'VASANTH KUMAR N. G.';
+where regexp_replace(upper(full_name), '[^A-Z0-9]', '', 'g') = 'VASANTHKUMARNG';
 
 update public.faculty
 set designation = 'Administrator',
@@ -483,7 +483,7 @@ update public.faculty
 set designation = 'Science Faculty - PCM',
     specialisations = array['Department: Science', 'Physics, Chemistry and Mathematics (PCM)', 'Physics', 'First PUC', 'Second PUC'],
     display_order = 3
-where upper(full_name) = 'ARUN S. A.';
+where regexp_replace(upper(full_name), '[^A-Z0-9]', '', 'g') = 'ARUNSA';
 
 update public.faculty
 set designation = 'Science Faculty - PCM',

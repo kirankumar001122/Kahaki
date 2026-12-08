@@ -1,6 +1,7 @@
 import { randomUUID } from 'crypto'
 import { isAdminAuthConfigured, isCsrfProtectedRequest, isValidAdminToken } from '../_adminAuth.js'
 import { getSupabase, sendError } from '../_supabase.js'
+import { normalizeFacultyName } from '../_facultyName.js'
 
 const TABLES = {
   sections: 'website_sections',
@@ -94,7 +95,7 @@ function cleanPayload(resource, body) {
     return { title, description: text(body.description, 4000), ...parsed, thumbnail_url: text(body.thumbnail_url, 2000), status: status(body.status), display_order: Number(body.display_order) || 0 }
   }
   if (resource === 'faculty') {
-    const fullName = text(body.full_name, 160)
+    const fullName = normalizeFacultyName(text(body.full_name, 160))
     const designation = text(body.designation, 300)
     if (!fullName || !designation) throw new Error('Name and designation are required.')
     return {
